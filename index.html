@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://ik.imagekit.io/q2ahuwvwn/STUDIOLOGO.png?updatedAt=1765205287815" rel="shortcut icon" type="image/png">
+    <title>veerawari studios</title>
+    <style>
+        /* Base Reset & Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #05020a;
+            color: #ffffff;
+            overflow-x: hidden;
+            /* Deep space background image with fallback gradient */
+            background-image: linear-gradient(rgba(5, 2, 10, 0.8), rgba(5, 2, 10, 0.9)), url('https://ik.imagekit.io/q2ahuwvwn/Picsart_26-04-21_16-39-14-315_processed.jpg?updatedAt=1777114013077');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Header Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            background: rgba(5, 2, 10, 0.5);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #ff6a00;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 550px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            color: #ff8c00;
+            text-shadow: 0 0 20px rgba(255, 106, 0, 0.4);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #ff6a00, #ff9d00);
+            color: #000000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 106, 0, 0.5);
+        }
+
+        /* Animated Orange Moon */
+        .moon-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .orange-moon {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, #ffb700, #ff5100, #2b0b00);
+            border-radius: 50%;
+            box-shadow: inset -20px -20px 50px rgba(0,0,0,0.8),
+                        0 0 60px rgba(255, 81, 0, 0.6),
+                        0 0 120px rgba(255, 106, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle moon texture simulation without images */
+        .orange-moon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 60%, rgba(0,0,0,0.15) 10%, transparent 20%),
+                        radial-gradient(circle at 40% 80%, rgba(0,0,0,0.12) 15%, transparent 25%),
+                        radial-gradient(circle at 20% 40%, rgba(0,0,0,0.1) 8%, transparent 18%);
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(3deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 100px;
+            background: rgba(12, 6, 24, 0.7);
+            border-top: 1px solid rgba(255, 106, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 106, 0, 0.2);
+            text-align: center;
+        }
+
+        .about-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: #ff8c00;
+        }
+
+        .about p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #dddddd;
+        }
+
+        /* Footer & Social Links */
+        footer {
+            padding: 60px 10%;
+            background: #05020a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .social-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .social-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ff6a00;
+            transition: width 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #ff6a00;
+        }
+
+        .social-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            color: #555555;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
+                text-align: center;
+                padding-top: 140px;
+                gap: 50px;
+            }
+            .moon-container {
+                width: 250px;
+                height: 250px;
+            }
+            .orange-moon {
+                width: 220px;
+                height: 220px;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .about {
+                padding: 60px 20px;
+            }
+            .social-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <div class="logo">veerawri<span>studios</span></div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>RICHES <span> OP CREATIONS</span></h1>
+            <p>veerawari studios which converts your imagination into visuals.we edit long form video,youtube shorts,instareels,as well thumbnail designing,logo creation,illustration art images photo editing and etc in affordable price .lets cook something new dish with riches op creations by clicking below button</p>
+            <a href="#contact" class="cta-btn">LETS COOK</a>
+        </div>
+        
+        <div class="moon-container">
+            <!-- Animated Orange Moon Graphic -->
+            <div class="orange-moon"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-inner">
+            <h2>MENU</h2>
+            <p>VFX EDITS</p>
+            <p>CGI FRAME WORK</p>
+            <p>REELS AND SHORTS EDTING</p>
+            <p>long formate Video edting</p>
+            <p>thumbnail creations</p>
+            <p>photo edting</p>
+            <p>illustration image creations and etc</p>
+            <P>CONTACT US BY GIVEN BELOW SOCIAL MEDIA LINKS</P>
+        </div>
+    </section>
+
+    <!-- Footer / Social Media Contact Info -->
+    <footer id="contact">
+        <div class="social-container">
+            <!-- Replace "#" with your actual profile links -->
+              <P>DIRECT MESSAGE FOR EDITS</P>
+            <a href="https://www.instagram.com/veerawari_studios?igsh=aXV1NDczMHpvMzZ0" target="_blank" class="social-link">Instagram</a>
+            <a href="https://youtube.com/@veerawari_studios?si=3wiQQ9glOoBmySNA" target="_blank" class="social-link">YouTube</a>
+            <a href="Message Veerawari studios on WhatsApp. https://wa.me/918147858165" target="_blank" class="social-link">WhatsApp Business</a>
+           
+        </div>
+        
+    </footer>
+
+</body>
+</html>
